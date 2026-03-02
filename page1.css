@@ -1,0 +1,189 @@
+/* ===========================
+   Reset et bases
+=========================== */
+* {
+    margin: 0;               /* Supprime marges par défaut */
+    padding: 0;              /* Supprime padding par défaut */
+    box-sizing: border-box;  /* Facilite le dimensionnement */
+}
+
+body {
+    font-family: Arial, sans-serif;  /* Police principale */
+    line-height: 1.6;                /* Hauteur de ligne agréable */
+    color: #f3f3f3;                      /* Texte noir par défaut */
+}
+
+/* ===========================
+   Container pour centrage du contenu
+=========================== */
+.container {
+    width: 90%;           /* Largeur relative */
+    max-width: 1200px;    /* Largeur maximale */
+    margin: auto;         /* Centre horizontalement */
+}
+
+/* ===========================
+   Hero Section (texte à gauche, image à droite)
+=========================== */
+.hero {
+    display: flex;                /* Flexbox pour aligner horizontalement */
+    justify-content: space-between; /* Espace entre texte et image */
+    align-items: center;          /* Centre verticalement */
+    padding: 10px 50px;         /* Espace autour de la section */
+    /* Dégradé animé */
+    background: linear-gradient(-45deg, rgba(124,58,237,0.7), #0F172A, #1E293B, rgba(124,58,237,0.7));
+    background-size: 400% 400%;
+    animation: gradientBG 6s ease infinite;
+}
+
+.hero-text {
+    flex: 1;                      /* Occupe la moitié de l’espace */
+    padding-right: 40px;           /* Espace entre texte et image */
+}
+/* Etoile qui brille au-dessus du titre */
+.hero-text h1::before {
+    content: "\2728 ";
+    display: inline-block;
+    font-size: 1.7rem;
+    margin-right: 10px;          /* Espace sous le titre */
+    animation: twinkle 2s infinite alternate;
+}
+
+.hero-text h1::after {
+    content: "\2728";
+    display: inline-block;
+    font-size: 1.7rem;
+    margin-left: 10px;          /* Espace sous le titre */
+    animation: twinkle 2s infinite alternate;
+}
+
+.hero-text h1 {
+    font-size: 2.5rem;            /* Taille du titre */
+    margin-bottom: 20px;          /* Espace sous le titre */
+    opacity: 0;
+    transform: translateX(-30px);
+    animation: slideIn 1s forwards;
+    text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.5);
+}
+
+.hero-text p {
+    font-size: 1.2rem;            /* Taille du texte descriptif */
+    margin-bottom: 30px;          /* Espace sous le texte */
+    opacity: 0;
+    transform: translateX(-30px);
+    animation: slideIn 1s 0.5s forwards;
+    color: rgb(211, 211, 211);
+    text-shadow: 2px 2px 8px rgba(214, 214, 214, 0.3);
+}
+
+.hero-text a {
+    display: inline-block;         /* Bouton en ligne avec padding */
+    padding: 12px 25px;           /* Espacement intérieur du bouton */
+    background-color: rgba(0, 42, 133, 0.5);    /* Couleur accent bleu */
+    color: #fff;                  /* Texte bouton blanc */
+    text-decoration: none;        /* Supprime soulignement du lien */
+    border-radius: 5px;           /* Coins arrondis */
+    font-weight: bold;            /* Texte du bouton en gras */
+    transition: transform 0.3s;
+    animation: pulse 2s infinite;
+    text-shadow: 0 4px 15px rgba(1, 80, 248, 0.5);
+}
+
+.hero-text a:hover {
+    transform: scale(1.05);
+    background-color: #1e40af;
+}
+
+.hero-image {
+    flex: 1;                      /* Occupe l’autre moitié de l’espace */
+    text-align: center;            /* Centre l’image */
+}
+
+.hero-image img {
+    max-width: 100%;              /* Image responsive */
+    border-radius: 10px;          /* Coins arrondis */
+    opacity: 0;
+    transform: scale(0.95s);
+    animation: imageFadeIn 1s 0.5s forwards;
+}
+
+/* ===========================
+   Footer
+=========================== */
+footer {
+    background-color: #1c1c1c;       /* Fond noir */
+    color: #fff;                 /* Texte blanc */
+    text-align: center;           /* Centré horizontalement */
+    padding: 20px 0;              /* Espacement vertical */
+    margin-top: 0px;             /* Espace entre footer et contenu */
+}
+
+/* ===========================
+   Responsive (mobile)
+=========================== */
+@media screen and (max-width: 900px) {
+    .hero {
+        flex-direction: column-reverse; /* Image passe sous le texte */
+        text-align: center;             /* Centre le texte sur mobile */
+    }
+
+    .hero-text {
+        padding: 20px 0;                /* Réduit le padding sur mobile */
+    }
+
+    .hero-image {
+        margin-bottom: 30px;            /* Espace sous l’image */
+    }
+}
+
+@media screen and (max-width: 500px) {
+    .hero-text h1 {
+        font-size: 2rem;                /* Titre plus petit sur très petit écran */
+    }
+
+    .hero-text p {
+        font-size: 1rem;                /* Texte plus petit */
+    }
+
+    .hero-text a {
+        padding: 10px 20px;             /* Bouton plus petit */
+    }
+}
+
+@keyframes gradientBG {
+    0% {background-position: 0% 50%;}
+    50% {background-position: 100% 50%;}
+    100% {background-position: 0% 50%;}
+}
+
+@keyframes slideIn {
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes imageFadeIn {
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+/* keyframes pour effet pulsation */
+@keyframes pulse {
+    0% { transform: scale(1);
+    box-shadow: 0 0 0 rgba(37, 99, 235, 0.7);
+    }
+    50% { transform: scale(1.05);
+    box-shadow: 0 0 15px rgba(37, 99, 235, 0.9);
+    }
+    100% { transform: scale(1);
+    box-shadow: 0 0 0 rgba(37, 99, 235, 0.7);
+    }
+}
+/* keyframes pour effet pulsation */
+@keyframes twinkle {
+    0% { opacity: 0.3; transform: translateY(0) scale(1);}
+    50% { opacity: 1; transform: translateY(-5px) scale(1.2);}
+    100% { opacity: 0.3; transform: translateY(0) scale(1);}
+}
